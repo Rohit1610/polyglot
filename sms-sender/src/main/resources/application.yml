@@ -1,0 +1,42 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: sms-sender
+
+  ####################################
+  # REDIS (BLOCK USER)
+  ####################################
+  redis:
+    host: localhost
+    port: 6379
+
+  ####################################
+  # KAFKA (SEND EVENTS)
+  ####################################
+  kafka:
+    bootstrap-servers: localhost:9092
+
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+      properties:
+        spring:
+          json:
+            add:
+              type:
+                headers: false
+
+    template:
+      default-topic: sms-events
+
+####################################
+# LOGGING (IMPORTANT FOR DEBUG)
+####################################
+logging:
+  level:
+    org.springframework.data.redis: DEBUG
+    org.springframework.kafka: INFO
+    com.sms.sms_sender: DEBUG
